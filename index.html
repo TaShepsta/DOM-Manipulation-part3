@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Spell Generator</title>
+  <style>
+    #spellArea {
+      margin: 30px auto;
+      padding: 20px;
+      width: 300px;
+      min-height: 100px;
+      border: 3px dashed #918777;
+      border-radius: 15px;
+      font-size:24px;
+      font-weight: bold;
+      background: #e2e5ed;
+      transition: background-color 0.5s;
+    }
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #7893bb;
+      color: #1b1b20;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #92a9ca;
+    }
+    body {
+      margin: 0;
+      text-align: center;
+      background: whitesmoke;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 5px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Spellbook -->
+   <h1>Welcome to the Magical Spell Generator!</h1>
+   <!-- Spell Ingredients List -->
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Pheonix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+    <!-- buttons -->
+     <button id="generateButton">Generate Spell</button>
+     <button id="resetButton">Reset</button>
+     <!-- SpellArea -->
+    <div id="spellArea">Azarath,Metrion,Zinthos...</div>
+    <!-- Script functions that listen -->
+    <script>
+      //elements from DOM
+      const generateBtn = document.getElementById('generateButton');
+      const resetBtn = document.getElementById('resetButton');
+      const spellArea = document.getElementById('spellArea');
+      const ingredients = document.querySelectorAll('#ingredientsList li');
+      // Random color function
+      const randomColor = () => {
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)]
+        }
+        return color;
+      };
+      // Countdown from 3 to 1
+      generateBtn.addEventListener('click', () => {
+        let count = 3;
+
+        generateBtn.disabled = true;
+
+        const countdown = setInterval(() => {
+          spellArea.textContent = count;
+          spellArea.style.backgroundColor = randomColor();
+          count --;
+
+          if (count == 0) {
+            clearInterval(countdown);
+
+            const randomIndex = Math.floor(Math.random() * ingredients.length);
+            const randomIngredient = ingredients[randomIndex].textContent;
+
+            spellArea.textContent= `Abra-cadabra: ${randomIngredient}!`;
+            spellArea.style.backgroundColor = randomColor;
+
+            generateBtn.disabled = false;
+          }
+        }, 1000);
+      });
+      // Reset Button
+        resetBtn.addEventListener('click', () => {
+          spellArea.textContent = 'Azarath,Metrion,Zinthos...';
+          spellArea.style.backgroundColor = '#16213e';
+      });
+    </script>
+  
+</body>
+</html>
